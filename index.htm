@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080810">
+  <meta name="description" content="DEVIL SHORTS - Short Video Community">
+  <title>DEVIL SHORTS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- APP HEADER -->
+  <header class="top-header">
+    <div class="brand">DEVIL <span>SHORTS</span></div>
+    <div class="header-actions">
+      <button id="searchOpen" aria-label="Search">⌕</button>
+      <button id="notificationBtn" aria-label="Notifications">♧</button>
+    </div>
+  </header>
+
+  <!-- SEARCH SCREEN -->
+  <section id="searchScreen" class="screen hidden">
+    <div class="search-box">
+      <input id="searchInput" type="search"
+        placeholder="ভিডিও, মানুষ বা হ্যাশট্যাগ খুঁজুন">
+      <button id="searchBtn">Search</button>
+    </div>
+    <div id="searchResults"></div>
+  </section>
+
+  <!-- MAIN HOME SCREEN -->
+  <main id="homeScreen" class="screen">
+
+    <!-- FEED TABS -->
+    <nav class="feed-tabs">
+      <button data-feed="community">STEM</button>
+      <button data-feed="following">Following</button>
+      <button class="active" data-feed="foryou">For You</button>
+    </nav>
+
+    <!-- VIDEO FEED -->
+    <section id="videoFeed" class="video-feed">
+      <div class="empty-feed">
+        <div class="empty-icon">▶</div>
+        <h2>Welcome to DEVIL SHORTS</h2>
+        <p>তোমার পছন্দের শর্ট ভিডিও এখানে দেখতে পাবে।</p>
+        <button id="exploreBtn" class="primary-btn">
+          Discover Videos
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- DISCOVER SCREEN -->
+  <section id="discoverScreen" class="screen hidden">
+    <h2>Discover</h2>
+    <div class="discover-search">
+      <input id="discoverInput" placeholder="Search videos...">
+    </div>
+    <h3>Trending Hashtags</h3>
+    <div class="hashtag-list">
+      <button>#Trending</button>
+      <button>#Funny</button>
+      <button>#Music</button>
+      <button>#Gaming</button>
+      <button>#Bangladesh</button>
+      <button>#Shorts</button>
+    </div>
+    <div id="discoverResults" class="video-grid"></div>
+  </section>
+
+  <!-- UPLOAD SCREEN -->
+  <section id="uploadScreen" class="screen hidden">
+    <h2>Create Video</h2>
+    <div class="upload-card">
+      <div class="upload-icon">＋</div>
+      <h3>Upload Your Video</h3>
+      <p>তোমার ভিডিও নির্বাচন করো</p>
+      <input type="file" id="videoFile"
+        accept="video/*">
+      <video id="videoPreview" controls class="hidden"></video>
+      <input id="videoCaption"
+        placeholder="ভিডিওর ক্যাপশন লিখুন">
+      <input id="videoHashtags"
+        placeholder="#Trending #Shorts">
+      <button id="uploadBtn" class="primary-btn">
+        Upload Video
+      </button>
+      <p id="uploadStatus"></p>
+    </div>
+  </section>
+
+  <!-- INBOX SCREEN -->
+  <section id="inboxScreen" class="screen hidden">
+    <h2>Inbox</h2>
+    <div class="inbox-tabs">
+      <button class="active">Messages</button>
+      <button>Activity</button>
+    </div>
+    <div id="messageList" class="message-list">
+      <p class="muted">লগইন করলে মেসেজ দেখতে পাবে।</p>
+    </div>
+  </section>
+
+  <!-- PROFILE SCREEN -->
+  <section id="profileScreen" class="screen hidden">
+    <div class="profile-header">
+      <div class="avatar" id="profileAvatar">D</div>
+      <h2 id="profileName">Guest User</h2>
+      <p id="profileUsername">@guest</p>
+      <button id="profileLoginBtn" class="primary-btn">
+        Login / Sign Up
+      </button>
+    </div>
+
+    <div class="profile-stats">
+      <div><strong id="followingCount">0</strong><span>Following</span></div>
+      <div><strong id="followersCount">0</strong><span>Followers</span></div>
+      <div><strong id="likesCount">0</strong><span>Likes</span></div>
+    </div>
+
+    <div class="profile-actions">
+      <button id="editProfileBtn">Edit Profile</button>
+      <button id="myVideosBtn">My Videos</button>
+    </div>
+    <div id="profileVideos" class="video-grid"></div>
+  </section>
+
+  <!-- LOGIN MODAL -->
+  <section id="authModal" class="modal hidden">
+    <div class="auth-card">
+      <button id="closeAuth" class="close-btn">✕</button>
+      <div class="brand auth-brand">DEVIL <span>SHORTS</span></div>
+      <h2>Welcome Back!</h2>
+      <p>লগইন করুন অথবা নতুন অ্যাকাউন্ট তৈরি করুন।</p>
+
+      <div class="auth-tabs">
+        <button id="loginTab" class="active">Login</button>
+        <button id="signupTab">Sign Up</button>
+      </div>
+
+      <form id="authForm">
+        <input id="authName" class="hidden"
+          type="text" placeholder="আপনার নাম">
+
+        <input id="authEmail" type="email"
+          placeholder="Email Address">
+
+        <input id="authPassword" type="password"
+          placeholder="Password">
+
+        <input id="authPhone" type="tel"
+          placeholder="Phone Number (ঐচ্ছিক)">
+
+        <button type="submit" id="authSubmit"
+          class="primary-btn">Login</button>
+      </form>
+
+      <div class="divider"><span>OR CONTINUE WITH</span></div>
+
+      <button id="googleLogin" class="social-btn">
+        Google
+      </button>
+      <button id="facebookLogin" class="social-btn">
+        Facebook
+      </button>
+      <button id="twitterLogin" class="social-btn">
+        X (Twitter)
+      </button>
+      <button id="phoneLogin" class="social-btn">
+        Phone Number OTP
+      </button>
+
+      <div id="recaptcha-container"></div>
+      <p id="authMessage"></p>
+      <p class="terms">Continue করলে আমাদের Terms ও Privacy Policy মেনে নিচ্ছেন।</p>
+    </div>
+  </section>
+
+  <!-- VIDEO ACTIONS TEMPLATE -->
+  <template id="videoActionsTemplate">
+    <div class="video-actions">
+      <button class="like-btn">♡<small>Like</small></button>
+      <button class="comment-btn">☏<small>Comment</small></button>
+      <button class="share-btn">➤<small>Share</small></button>
+      <button class="follow-btn">＋<small>Follow</small></button>
+    </div>
+  </template>
+
+  <!-- COMMENT MODAL -->
+  <section id="commentModal" class="modal hidden">
+    <div class="comment-card">
+      <button id="closeComments" class="close-btn">✕</button>
+      <h3>Comments</h3>
+      <div id="commentList"></div>
+      <form id="commentForm">
+        <input id="commentInput"
+          placeholder="Write a comment...">
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAVIGATION -->
+  <footer class="bottom-nav">
+    <button class="nav-btn active" data-screen="homeScreen">
+      <span>⌂</span><small>Home</small>
+    </button>
+    <button class="nav-btn" data-screen="discoverScreen">
+      <span>⌕</span><small>Discover</small>
+    </button>
+    <button class="nav-btn upload-nav" data-screen="uploadScreen">
+      <span>＋</span><small>Upload</small>
+    </button>
+    <button class="nav-btn" data-screen="inboxScreen">
+      <span>✉</span><small>Inbox</small>
+    </button>
+    <button class="nav-btn" data-screen="profileScreen">
+      <span>♙</span><small>Profile</small>
+    </button>
+  </footer>
+
+  <!-- FIREBASE SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+
+  <!-- APP JAVASCRIPT -->
+  <script src="script.js"></script>
+</body>
+</html>
