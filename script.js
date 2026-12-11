@@ -8,14 +8,23 @@
    নিজের Firebase project-এর config বসাবে।
 */
 
+
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyBs9DcLq258zLIlmD-isDwESzMFUN5od3Y",
+  authDomain: "devil-web-78430.firebaseapp.com",
+  databaseURL: "https://devil-web-78430-default-rtdb.firebaseio.com",
+  projectId: "devil-web-78430",
+  storageBucket: "devil-web-78430.firebasestorage.app",
+  messagingSenderId: "604726544911",
+  appId: "1:604726544911:web:e80da128533457df22717a"
 };
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+const rtdb = firebase.database();
+
 
 if (firebaseConfig.apiKey === "YOUR_API_KEY") {
   console.warn("Firebase config এখনো সেট করা হয়নি।");
